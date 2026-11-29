@@ -85,6 +85,7 @@ main{align-self:start;margin:0 auto}.nav,.btn,.field label{font-size:13px}.btn.s
 <dialog id="connectionDialog" class="work-dialog"><div class="between"><h2>平台授权</h2><form method="dialog"><button class="btn">关闭</button></form></div><div id="connectionDetail"></div></dialog>
 <section class="page" id="p-assets">
  <div class="head"><div><h1>表达资产</h1><p class="sub">选择卡片，填写当前任务，预览并带走完整指令。</p></div></div>
+ <div class="card" id="assetDetail" hidden></div>
  <div class="card">
   <div class="grid3">
    <div class="field"><label for="assetQuery">搜索表达资产</label><input id="assetQuery" type="search" placeholder="名称、ID、来源或用法"></div>
@@ -93,7 +94,6 @@ main{align-self:start;margin:0 auto}.nav,.btn,.field label{font-size:13px}.btn.s
   </div>
   <p id="assetCount" class="sub stack" role="status"></p><div id="assetCards" class="cards stack"></div>
  </div>
- <div class="card" id="assetDetail" hidden></div>
 </section>
 <section class="page" id="p-handoff">
  <div class="head"><div><h1>Skill 交接</h1><p class="sub">从内容交付导出含原件的任务包。在这里回读 Skill 的首屏审读候选。</p></div></div>

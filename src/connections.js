@@ -108,10 +108,11 @@ function showAsset(id, writeURL = false) {
     grid.append(area(label,input));
   }
   const actions=textNode("div",undefined,"row stack");
-  const share=button("复制资产链接",()=>{
+  const share=button("复制资产链接",async()=>{
     const url=new URL(location.href);
     url.hash="asset/"+encodeURIComponent(id);
-    copyOrSelect(url.href,output,status);
+    try{await navigator.clipboard.writeText(url.href);status.textContent="已复制公开资产链接"}
+    catch{status.textContent=url.href}
   });
   if(location.protocol==="file:")share.hidden=true;
   actions.append(copy,downloadAction,use,share,source);
