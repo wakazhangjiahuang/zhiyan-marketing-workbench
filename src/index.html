@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知演｜营销策略工作台 V2.1</title>
+<style>
+:root{--bg:#f4f6f8;--paper:#fff;--ink:#202b38;--muted:#687789;--line:#dfe5eb;--blue:#315b85;--bluebg:#edf3f9;--teal:#26766c;--tealbg:#eaf4f1;--amber:#8c642b;--amberbg:#faf3e8;--red:#a34b4b;--radius:11px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:12px;position:sticky;top:0;z-index:20}.logo{width:30px;height:30px;border-radius:7px;background:#20364b;color:#fff;display:grid;place-items:center;font-weight:800}.brand{font-weight:750}.version{font-size:11px;color:var(--blue);background:var(--bluebg);border-radius:99px;padding:4px 9px}.topright{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}
+.layout{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:calc(100vh - 60px)}aside{background:#fff;border-right:1px solid var(--line);padding:15px 11px;position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto}.navlabel{font-size:10px;letter-spacing:1px;color:#98a3af;font-weight:800;padding:10px 9px 5px}.nav{display:flex;align-items:center;gap:9px;width:100%;border:0;background:transparent;color:#4b5b6c;padding:10px;border-radius:8px;text-align:left;margin:2px 0;font-size:12px}.nav:hover{background:#f5f7f9}.nav.active{background:var(--bluebg);color:#244f7b;font-weight:700}.nav i{width:16px;color:#8291a0;font-style:normal;text-align:center}
+.aside-note{margin:18px 6px 0;padding:10px;background:#f6f8fa;border:1px solid var(--line);border-radius:9px;font-size:10px;color:var(--muted)}
+main{padding:24px;min-width:0;max-width:1580px;width:100%;margin:auto}.page{display:none}.page.active{display:block}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}.eyebrow{font-size:10px;color:var(--blue);font-weight:800;letter-spacing:1.2px}h1{font-size:23px;line-height:1.3;margin:3px 0 5px}h2{font-size:17px;margin:0 0 5px}h3{font-size:13px;margin:0 0 7px}.sub{font-size:11px;color:var(--muted);margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:13px}.btn{border:1px solid #d2dbe4;background:#fff;color:#405264;padding:7px 11px;border-radius:7px;font-size:11px;font-weight:650}.btn:hover{border-color:#a9b9c8;background:#fafbfd}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn.teal{background:var(--teal);color:white;border-color:var(--teal)}.btn.danger{color:var(--red);border-color:#e8caca}.btn.sm{padding:4px 7px;font-size:10px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{display:flex;align-items:center;justify-content:space-between;gap:10px}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}.metric{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px}.metric b{font-size:21px;color:#263e55;display:block}.metric span{font-size:10px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:13px 0}.step{border:1px solid var(--line);border-radius:8px;padding:9px;background:#fafbfd}.step b{font-size:11px;display:block}.step small{font-size:9px;color:var(--muted)}.step.current{background:var(--bluebg);border-color:#b6c9dd;color:#254f7b}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:11px;font-weight:700;color:#4e5d6d}.field input,.field select,.field textarea{width:100%;border:1px solid #d6dee6;background:#fff;color:var(--ink);border-radius:7px;padding:8px 9px;outline:none}.field textarea{min-height:95px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:#829fbb;box-shadow:0 0 0 2px #e9f0f6}
+.notice{padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#f7f9fb;color:#566576;font-size:11px}.notice.good{background:var(--tealbg);border-color:#c9e1dc;color:#286c63}.notice.warn{background:var(--amberbg);border-color:#ead9b9;color:#7c5b28}
+.tag{font-size:10px;padding:3px 7px;border-radius:5px;background:#f0f3f6;color:#5e6c7a;display:inline-block;margin:2px}.tag.blue{background:var(--bluebg);color:var(--blue)}.pill{font-size:10px;border-radius:99px;padding:3px 7px;background:#eff2f5;color:#667585}.pill.active{background:var(--tealbg);color:var(--teal)}.pill.review{background:var(--amberbg);color:var(--amber)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff}table{width:100%;border-collapse:collapse;font-size:11px;min-width:650px}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid #e8edf1}th{background:#f6f8fa;color:#5a6877;font-size:10px;font-weight:750}tr:last-child td{border-bottom:0}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}.tab{border:1px solid transparent;background:transparent;padding:6px 9px;border-radius:7px;color:#627181;font-size:11px}.tab.active{background:var(--bluebg);color:var(--blue);border-color:#d6e1ec;font-weight:700}.search{min-width:190px;max-width:300px;border:1px solid #d6dee6;border-radius:7px;padding:7px 9px;font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.strategy{border:1px solid var(--line);border-radius:9px;padding:13px;background:#fff}.strategy.best{border-color:#9eb6ce;background:#f9fbfd}.strategy h3{margin:6px 0}.strategy p{font-size:10px;color:#586777;margin:7px 0}.score{font-size:19px;font-weight:800;color:var(--blue)}.score small{font-size:9px;color:#8190a0;font-weight:500}.divider{height:1px;background:var(--line);margin:12px 0}.output{display:grid;grid-template-columns:35px 120px minmax(0,1fr);gap:9px;padding:9px 0;border-bottom:1px solid #e8edf1}.output:last-child{border:0}.output .n{font-size:10px;color:var(--blue);font-weight:800}.output .name{font-size:10px;font-weight:750}.output .val{font-size:10px;color:#536273;white-space:pre-wrap}
+.filelist{display:grid;gap:7px}.file{border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;gap:10px;align-items:center}.file .info{flex:1;min-width:0}.file strong{display:block;font-size:11px}.file small{font-size:9px;color:var(--muted)}.empty{padding:28px;text-align:center;color:#8793a0;font-size:11px}
+.modalback{position:fixed;inset:0;background:rgba(20,31,43,.28);z-index:60;display:none;align-items:center;justify-content:center;padding:15px}.modalback.show{display:flex}.modal{background:#fff;border-radius:12px;border:1px solid var(--line);width:min(600px,100%);max-height:90vh;overflow:auto;padding:17px}.modalgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.footer{text-align:center;font-size:9px;color:#9aa4af;padding:14px}
+@media(max-width:1050px){.metrics{grid-template-columns:repeat(3,1fr)}.grid3,.cards{grid-template-columns:1fr}.grid5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.layout{display:block}aside{position:relative;top:0;height:auto;display:flex;overflow-x:auto;padding:5px;border-right:0;border-bottom:1px solid var(--line)}.navlabel,.aside-note{display:none}.nav{white-space:nowrap;width:auto;flex:0 0 auto;padding:8px}.nav i{display:none}main{padding:12px}.metrics{grid-template-columns:repeat(2,1fr)}.grid2,.modalgrid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,1fr)}.head{display:block}.head .row{margin-top:9px}.topright{display:none}.output{grid-template-columns:25px 92px minmax(0,1fr)}}
+main{align-self:start;margin:0 auto}.nav,.btn,.field label{font-size:13px}.btn.sm,.topright{font-size:12px}.sub,.file small,.notice,.output .val,.output .name{font-size:13px}.file .info,.output .val{overflow-wrap:anywhere}.stack{margin-top:12px}.source-heading,.source-row{flex-wrap:wrap}.source-heading h2{margin:0}.source-box{border:1px solid #d3e0ec;border-radius:10px;background:#f9fbfd;padding:14px;gap:10px}.source-box.dragging{outline:2px dashed var(--blue)}details summary{cursor:pointer;color:var(--blue);font-weight:650}.account-grid{display:grid;grid-template-columns:minmax(225px,1fr) minmax(0,2.8fr);gap:12px;align-items:start}.account-link{text-align:left;width:100%}.account-link span{display:block;color:var(--muted)}.account-link[aria-pressed=true]{border-color:#a3bed8;background:var(--bluebg)}.work-dialog{border:1px solid var(--line);border-radius:12px;width:min(700px,calc(100% - 22px));max-height:88dvh;color:var(--ink);padding:18px}.work-dialog::backdrop{background:#16263a69}.work-dialog img{display:block;max-width:100%;max-height:52vh;margin:12px auto;object-fit:contain}.work-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fa;padding:12px;border-radius:6px;max-height:35vh;overflow:auto}.source-use{max-width:135px;border:1px solid #d6dee6;border-radius:6px;background:white;color:var(--ink);padding:3px}.file strong,.strategy h3{font-size:14px}.strategy p,.evidence-list{font-size:13px}.evidence-list{padding-left:20px;overflow-wrap:anywhere}.evidence-list li{margin:5px 0}[hidden]{display:none!important}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}#taskIntakeStatus:empty,#taskSources:empty{display:none}
+@media(max-width:760px){.account-grid{grid-template-columns:1fr}.top{height:auto;min-height:52px;flex-wrap:wrap;padding:8px}.topright{display:flex;margin-left:0}.source-row .info{flex:1 0 100%}}
+
+</style></head>
+<body>
+<header class="top"><div class="logo">知</div><div class="brand">知演 · 营销策略工作台</div><span class="version">V2.1 · GitHub</span><div class="topright"><span id="saveState" role="status">本地工作区</span><button class="btn sm" id="backupExport" onclick="exportAll()">导出备份</button><button class="btn sm" onclick="document.getElementById('importAll').click()">导入备份</button><input id="importAll" type="file" accept=".zip,.json" hidden></div></header>
+<div class="layout">
+<aside>
+ <div class="navlabel">WORKSPACE</div>
+ <button class="nav active" data-page="home"><i aria-hidden="true">▦</i>工作台总览</button>
+ <button class="nav" data-page="task"><i aria-hidden="true">＋</i>新建营销任务</button>
+ <button class="nav" data-page="decision"><i aria-hidden="true">◇</i>方案决策</button>
+ <button class="nav" data-page="delivery"><i aria-hidden="true">▤</i>内容交付</button><button class="nav" data-page="handoff"><i aria-hidden="true">⇄</i>Skill 交接</button><button class="nav" data-page="history"><i aria-hidden="true">≡</i>创作记录</button><button class="nav" data-page="accounts"><i aria-hidden="true">◎</i>自媒体账号</button>
+ <div class="navlabel">KNOWLEDGE</div>
+ <button class="nav" data-page="assets"><i aria-hidden="true">▣</i>表达资产</button>
+ <button class="nav" data-page="library"><i aria-hidden="true">▣</i>知识库管理</button>
+ <button class="nav" data-page="rules"><i aria-hidden="true">⌑</i>平台规则中心</button>
+ <button class="nav" data-page="files"><i aria-hidden="true">▧</i>资料文件</button>
+ <div class="navlabel">QUALITY</div>
+ <button class="nav" data-page="review"><i aria-hidden="true">✓</i>验收与复盘</button>
+ <button class="nav" data-page="help"><i aria-hidden="true">?</i>帮助与说明</button>
+ <div class="aside-note"><b>原型边界</b><br>交付和原件保存在当前浏览器，可导出备份。平台授权与私有存储待接入。</div>
+</aside>
+<main>
+<section class="page active" id="p-home">
+ <div class="head"><div><div class="eyebrow">OVERVIEW / WORKSPACE</div><h1>营销策略工作台</h1><p class="sub">从业务任务出发，调用独立知识库，完成策略选择、内容组织与发布前审核。</p></div><button class="btn primary" onclick="newTask()">＋ 新建任务</button></div>
+ <div class="metrics"><div class="metric"><b id="nTypes">16</b><span>营销专业类型</span></div><div class="metric"><b id="nFormats">29</b><span>内容形式与资产</span></div><div class="metric"><b id="nModes">14</b><span>决策模式</span></div><div class="metric"><b>5</b><span>独立知识库</span></div><div class="metric"><b>3</b><span>平台规则库</span></div></div>
+ <div class="card"><div class="between"><div><h2>任务体验路径</h2><p class="sub">只完成当前阶段，不必先学习全部知识库。</p></div><span class="pill active">主工作流</span></div><div class="steps"><div class="step current"><b>01 输入</b><small>任务 / 原稿 / 证据</small></div><div class="step"><b>02 诊断</b><small>受众 / 目标 / 障碍</small></div><div class="step"><b>03 选择</b><small>策略 / 形式 / 决策</small></div><div class="step"><b>04 组合</b><small>DIY / 冲突检查</small></div><div class="step"><b>05 交付</b><small>内容包 / 平台稿</small></div><div class="step"><b>06 复盘</b><small>数据 / 版本回流</small></div></div></div>
+ <div class="grid2"><div class="card"><h2>从任务开始</h2><p class="sub">先定义业务结果，再决定写什么内容。</p><div class="grid3" style="margin-top:12px"><div class="card"><b>营销规划</b><p class="sub">目标、受众、策略</p></div><div class="card"><b>原稿优化</b><p class="sub">保留事实、精准返修</p></div><div class="card"><b>多形式转换</b><p class="sub">视频、图文、文章</p></div></div><button class="btn primary" onclick="newTask()">开始创建</button></div>
+ <div class="card"><h2>知识库状态</h2><p class="sub">独立维护，按需调用。</p><div id="kbStatus"></div></div></div>
+ <div class="card"><div class="between"><div><h2>最近平台规则核验</h2><p class="sub">基准日期：2026-11-29</p></div><button class="btn" onclick="go('rules')">打开规则中心</button></div><div id="ruleSummary"></div></div>
+</section>
+<section class="page" id="p-task">
+ <div class="head"><div><div class="eyebrow">TASK BRIEF</div><h1>新建营销任务</h1><p class="sub">未确定的信息可以标记待识别，不强迫用户猜答案。</p></div><button class="btn" onclick="newTask()">空白任务</button></div>
+ <div class="card"><div class="grid3">
+ <div class="field"><label for="taskName">任务名称</label><input id="taskName" value="AI视频系统获客内容"></div><div class="field"><label for="goal">主营销目标</label><select id="goal"></select></div><div class="field"><label for="goal2">辅助目标</label><select id="goal2"><option value="">不设置</option></select></div>
+ <div class="field"><label for="mtype">营销专业类型</label><select id="mtype"></select></div><div class="field"><label for="format">主要内容形式</label><select id="format"></select></div><div class="field"><label for="mode">决策模式</label><select id="mode"></select></div>
+ <div class="field"><label for="platform">主要平台</label><select id="platform"><option value="douyin">抖音</option><option value="xiaohongshu">小红书</option><option value="wechat">微信视频号</option><option value="multi">多平台适配</option><option value="none">暂不指定</option></select></div>
+ <div class="field"><label for="audience">目标受众 / 决策角色</label><input id="audience" value="中小型电商企业老板 / 个人电商经营者"></div><div class="field"><label for="awareness">用户认知阶段</label><select id="awareness"><option>待识别</option><option selected>问题意识</option><option>方案意识</option><option>产品意识</option><option>高度认知</option></select></div>
+ <div class="field"><label for="barrier">当前问题 / 行为障碍</label><input id="barrier" value="人手少、制作慢、成本高，想提高产能但不敢增加预算"></div><div class="field"><label for="offer">产品 / 服务</label><input id="offer" value="AI视频制作与剪辑工作流系统"></div><div class="field"><label for="proof">证据状态</label><select id="proof"><option value="none">暂无客户实测 / 仅有想法</option><option value="demo" selected>有真实产品演示 / 暂无客户实测</option><option value="case">有授权、可核验案例</option><option value="data">有可核验数据和口径</option></select></div>
+ </div><div class="grid3 stack"><div class="field"><label for="taskAccount">目标账号（选填）</label><select id="taskAccount" onchange="selectAccount()"><option value="">暂不选择 · 归入其他</option></select><span id="taskAccountHint" class="sub">未选账号的交付归入「其他」。</span></div><div class="row" style="align-self:center"><button class="btn" onclick="go('accounts')">管理账号</button></div></div>
+<div class="field source-box stack" id="taskDrop"><div class="between source-heading"><div><h2>本次创作原始资料</h2><p class="sub">可上传指导书、干货资料、插画原稿或已有文案。也可用文件单独发起任务。</p></div><div class="row"><button class="btn" onclick="$('taskUploads').click()">选择文件</button><button class="btn" onclick="$('taskFolder').click()">选取本地文件夹</button></div></div>
+<input type="file" multiple id="taskUploads" hidden><input type="file" multiple webkitdirectory id="taskFolder" hidden>
+<p class="sub">支持拖入文件。PDF、DOCX、PPTX、XLSX、HTML、MD、TXT、CSV、JSON、PNG、JPG、WebP。每个任务最多 30 份，单文件上限 20 MB。</p>
+<div id="taskIntakeStatus" class="sub" role="status"></div><div id="taskSources" class="filelist"></div>
+<details><summary>文件夹重复使用选项</summary><div class="row stack"><button id="connectFolder" class="btn" onclick="connectFolder()">连接只读文件夹</button><button id="refreshFolder" class="btn" onclick="scanFolder()" hidden>重新扫描</button><button id="disconnectFolder" class="btn" onclick="disconnectFolder()" hidden>解除连接</button><span id="folderStatus" class="sub" role="status"></span></div></details>
+<label for="draft">原稿 / 创作补充（选填）</label><textarea id="draft">很多电商老板在用 AI 做视频。我们做了一套 AI 视频制作工作流，可以按任务调用工具和模板。现在系统已经可以演示，但没有客户实测数据。</textarea></div>
+
+ <div class="field" style="margin-top:10px"><label for="cta">期望用户下一步动作</label><input id="cta" value="查看真实工作流演示，再判断是否适合自己的业务"></div>
+ <div class="row" style="margin-top:12px"><button class="btn" onclick="loadSample()">载入示例</button><button class="btn primary" id="diagnoseButton" onclick="diagnose()">诊断并推荐策略</button></div></div>
+ <div id="taskAsset"></div><div id="taskResult"></div>
+</section>
+<section class="page" id="p-decision"><div class="head"><div><div class="eyebrow">DECISION BOARD</div><h1>方案决策与 DIY 组合</h1><p class="sub">比较本地规则提示与本次证据，再选用策略。</p></div></div><div class="card" id="decisionResult"><div class="empty">请先完成任务诊断。</div></div>
+ <div class="card"><h2>DIY 自主组合</h2><div class="grid3" style="margin-top:12px"><div class="field"><label>营销类型</label><select id="dType"></select></div><div class="field"><label>主策略</label><select id="dStrategy"></select></div><div class="field"><label>辅助策略</label><select id="dStrategy2"></select></div><div class="field"><label>内容形式</label><select id="dFormat"></select></div><div class="field"><label>决策方法</label><select id="dMethod"><option>规则门禁 + 加权评分</option><option>约束条件优先</option><option>多准则比较</option><option>情景分析</option><option>人工专家评审</option><option>A/B实验</option></select></div><div class="field"><label>证据门槛</label><select id="dEvidence"><option>只允许已核验事实</option><option selected>允许演示，但禁止客户效果承诺</option><option>允许授权案例</option><option>允许可核验数据</option></select></div></div><div class="row" style="margin-top:12px"><button class="btn teal" onclick="saveDIY()">保存为我的决策模板</button><button class="btn" onclick="go('library');setLib('modes')">管理决策模式</button></div></div>
+</section>
+<section class="page" id="p-delivery"><div class="head"><div><div class="eyebrow">CONTENT PACKAGE</div><h1>内容交付</h1><p class="sub">根据内容形式调用对应模板；十字段只用于适合的视频脚本。</p></div></div><div class="card" id="delivery"><div class="empty">请先完成任务诊断和策略选择。</div></div></section>
+<section class="page" id="p-accounts"><div class="head"><div><h1>自媒体账号</h1><p class="sub">按账号维护定位、作品、数据和品牌资料，创作时按需选用。</p></div><button class="btn primary" onclick="openAccount()">新增账号</button></div>
+<div class="account-grid"><div class="card"><div class="field"><label for="accountPlatformFilter">按平台查看</label><select id="accountPlatformFilter" onchange="renderAccounts()"></select></div><div id="accountList" class="filelist stack"></div></div><div class="card" id="accountPanel">请选择或新增账号。</div></div></section>
+<section class="page" id="p-history"><div class="head"><div><h1>创作记录</h1><p class="sub">交付时自动保存版本与采用的原文件。未选账号的任务归入「其他」。</p></div><button class="btn primary" onclick="newTask()">新建任务</button></div><div class="card"><div class="grid3"><div class="field"><label for="historyAccount">账号分类</label><select id="historyAccount" onchange="renderHistory()"></select></div><div class="field"><label for="historyPlatform">平台</label><select id="historyPlatform" onchange="renderHistory()"></select></div><div class="field"><label for="historyQuery">检索</label><input id="historyQuery" type="search" oninput="renderHistory()" placeholder="任务名称、交付正文"></div></div><div id="historyList" class="filelist stack"></div></div></section>
+<dialog id="sourceDialog" class="work-dialog"><div class="between"><h2 id="sourceTitle">查看资料</h2><form method="dialog"><button class="btn">关闭</button></form></div><div id="sourcePreview"></div></dialog>
+<dialog id="connectionDialog" class="work-dialog"><div class="between"><h2>平台授权</h2><form method="dialog"><button class="btn">关闭</button></form></div><div id="connectionDetail"></div></dialog>
+<section class="page" id="p-assets">
+ <div class="head"><div><h1>表达资产</h1><p class="sub">选择卡片，填写当前任务，预览并带走完整指令。</p></div></div>
+ <div class="card">
+  <div class="grid3">
+   <div class="field"><label for="assetQuery">搜索表达资产</label><input id="assetQuery" type="search" placeholder="名称、ID、来源或用法"></div>
+   <div class="field"><label for="assetKind">表达位置</label><select id="assetKind"></select></div>
+   <div class="field"><label for="assetSector">适用赛道</label><select id="assetSector"></select></div>
+  </div>
+  <p id="assetCount" class="sub stack" role="status"></p><div id="assetCards" class="cards stack"></div>
+ </div>
+ <div class="card" id="assetDetail" hidden></div>
+</section>
+<section class="page" id="p-handoff">
+ <div class="head"><div><h1>Skill 交接</h1><p class="sub">从内容交付导出含原件的任务包。在这里回读 Skill 的首屏审读候选。</p></div></div>
+ <div class="card"><div class="row">
+  <button class="btn primary" id="pickReturn">导入 Skill 返回包</button>
+  <a class="btn" href="https://github.com/wakazhangjiahuang/zhiyan-marketing-workbench/tree/main/bridge" target="_blank" rel="noopener">交接说明</a>
+  <input id="skillReturn" type="file" accept=".zip,application/zip" hidden>
+ </div><p class="sub stack" id="returnStatus" role="status"></p><div id="returnList"></div></div>
+</section>
+<section class="page" id="p-library">
+ <div class="head"><div><div class="eyebrow">KNOWLEDGE MANAGEMENT</div><h1>知识库管理</h1><p class="sub">V2.1 基础条目按源库发布。可复制为本地条目，再编辑或删除。</p></div><div class="row"><button class="btn" onclick="exportKnowledge()">导出全库JSON</button><button class="btn primary" onclick="editItem()">＋ 新增条目</button></div></div>
+ <div class="card"><div class="tabs" id="tabs"><button class="tab active" data-lib="types">营销类型</button><button class="tab" data-lib="strategies">营销策略</button><button class="tab" data-lib="formats">内容形式</button><button class="tab" data-lib="modes">决策模式</button><button class="tab" data-lib="psych">心理与行为</button><button class="tab" data-lib="goals">营销目标</button></div>
+ <div class="between" style="margin-bottom:10px"><input class="search" id="search" placeholder="搜索名称、分类或说明…" oninput="renderLib()"><span id="count" class="sub"></span></div>
+ <div class="tablewrap"><table><thead><tr><th>ID</th><th>名称</th><th>分类</th><th>说明</th><th>操作</th></tr></thead><tbody id="libBody"></tbody></table></div></div>
+ <div class="card" id="kbConnection"><h2>知识库连接</h2><p id="kbConnectionStatus" class="sub stack" role="status"></p><div class="row stack">
+ <button class="btn primary" id="pickKnowledge">连接 V2.1 知识库 ZIP</button><button class="btn" id="unmountKnowledge" hidden>断开原稿连接</button>
+ <input id="knowledgeZip" type="file" accept=".zip,application/zip" hidden></div>
+ <details class="stack"><summary>知识模块与来源</summary>
+ <div class="field stack"><label for="knowledgeDoc">知识模块</label><select id="knowledgeDoc"></select></div>
+ <div id="knowledgeText"></div></details>
+ </div><div class="notice">本地条目随备份迁移。旧版同编号条目保留在迁移记录中，任务调用以 V2.1 基础条目为准。</div>
+</section>
+<section class="page" id="p-rules"><div class="head"><div><div class="eyebrow">PLATFORM POLICY</div><h1>平台规则中心</h1><p class="sub">区分官方规则、公开算法机制与运营假设；核验基准日 2026-11-29。</p></div></div><div class="notice warn">未公开的内部权重、流量阈值和爆款公式不作推断。动态规则发布前再次核验。</div><div class="card" style="margin-top:12px"><div class="tabs" id="ruleTabs"><button class="tab active" data-p="all">全部</button><button class="tab" data-p="douyin">抖音</button><button class="tab" data-p="xiaohongshu">小红书</button><button class="tab" data-p="wechat">视频号</button><button class="tab" data-p="general">统一监管</button></div><div id="ruleList"></div></div></section>
+<section class="page" id="p-files"><div class="head"><div><div class="eyebrow">SOURCE DOCUMENTS</div><h1>来源资料管理</h1><p class="sub">原始资料与知识卡分开保存，知识卡必须保留来源引用。</p></div><label class="btn primary" for="uploads">＋ 上传 TXT / MD / JSON</label><input id="uploads" type="file" accept=".txt,.md,.json" multiple hidden></div><div class="card"><div class="notice">此处维护通用知识库资料，支持 TXT、MD、JSON。单次创作原稿请在任务页添加。</div><div class="filelist" id="fileList" style="margin-top:12px"></div></div></section>
+<section class="page" id="p-review"><div class="head"><div><div class="eyebrow">QUALITY & LEARNING</div><h1>验收与复盘</h1><p class="sub">用独立证据验证策略，不依赖模型自评。</p></div></div><div class="grid2"><div class="card"><h2>三道质量门禁</h2><div class="divider"></div><h3>Gate 1｜需求与目标</h3><p class="sub">受众、用户问题、购买理由和主目标是否成立？</p><span class="pill review">待核验</span><div class="divider"></div><h3>Gate 2｜策略与表达</h3><p class="sub">策略差异、形式、标题承诺和证据是否一致？</p><span class="pill review">待核验</span><div class="divider"></div><h3>Gate 3｜事实、规则与行动</h3><p class="sub">事实、授权、平台规则、Calling和评论是否匹配？</p><span class="pill review">待核验</span></div><div class="card"><h2>首轮独立验证</h2><p class="sub">24条基础路由样本（8目标×3平台）+至少8条负例；专家盲评三策略差异；原稿与优化稿匿名对照；再做真实账号对照发布。样本数是工程起点，不代表统计显著性。</p><div class="notice warn" style="margin-top:12px">按任务看有效咨询、搜索、收藏、成交、留存等指标，不以单条播放量证明策略有效。</div></div></div></section>
+<section class="page" id="p-help"><div class="head"><div><div class="eyebrow">HELP & GOVERNANCE</div><h1>帮助与说明</h1><p class="sub">将理论解释、来源、算法边界和操作说明放在第二界面。</p></div></div><div class="card"><h3>知识库如何参与任务？</h3><p class="sub">营销类型、目标、策略、内容形式、决策模式和平台规则是不同实体。分开维护可以跨平台、跨媒介复用。</p><h3 style="margin-top:16px">为什么三种方案不固定？</h3><p class="sub">A/B/C只是显示标签，策略路径必须根据任务动态生成并解释证据、成本、风险和适用条件。</p><h3 style="margin-top:16px">为什么不能把平台算法写成公式？</h3><p class="sub">平台只公开部分机制和规则。内部权重、账号分发阈值和爆款概率不能从少量公开资料推算。</p><h3 style="margin-top:16px">当前版本运行方式</h3><p class="sub">资料在浏览器内处理，交付采用本地规则。平台授权、生成模型、监控与私有存储属于后续接入。</p></div><div class="card" id="implementationPlan"><h2>V2.1 实施方案</h2>
+<div class="tablewrap stack"><table><thead><tr><th>环节</th><th>当前可用</th><th>上线验收</th></tr></thead><tbody>
+<tr><td>采集与识别</td><td>任务内导入多文件和文件夹。提取正文并保留页码、幻灯片或工作表位置。插画可预览并补充视觉说明。</td><td>长文档补齐全文索引，扫描件接 OCR，原稿接视觉模型，结果保留页码、区域及人工修正。</td></tr>
+<tr><td>账号匹配</td><td>按平台建档。只调用明确选中的账号资料，结合目标、证据、正文与账号优先项排序。</td><td>用同一任务分别测试无账号、两个真实账号，核对排序理由、引用和隔离。</td></tr>
+<tr><td>数据归档</td><td>浏览器保存任务版本、账号快照和采用的原文件。ZIP 可备份和恢复。</td><td>私有云或局域网沿用稳定记录与文件 ID。数据库保存账号、任务、版本和引用，NAS 或对象存储保存原件。验证跨设备、断网重试、附件校验与恢复。</td></tr>
+<tr><td>数据反馈</td><td>可手动上传账号后台资料，诊断显示采用片段与来源。</td><td>先通过后台导出或获准 API 回流，采集窗口、指标口径和时间必须明确。待覆盖率、时效和复盘质量达标，再建监控和告警。</td></tr>
+</tbody></table></div>
+<div class="grid2 stack"><div class="notice"><b>账号授权分平台验收</b><p>抖音已有授权账号数据能力，需按主体、应用类型、用途和指标逐项核验。小红书与视频号的通用创作者指标接口仍待核验，当前可以上传本人资料。</p><a href="https://developer.open-douyin.com/capacity-center-page/capacity-detail/7180284622729658424" target="_blank" rel="noopener">抖音开放平台</a> · <a href="https://creator.xiaohongshu.com/" target="_blank" rel="noopener">小红书创作服务平台</a> · <a href="https://channels.weixin.qq.com/" target="_blank" rel="noopener">视频号助手</a></div>
+<div class="notice"><b>先验证回流，再建设看板</b><p>将发布作品 ID 或链接绑定到交付版本，先比较发布后 24 小时和 7 天。以同账号相近内容做对照，按获客目标优先看有效咨询与线索。标明缺失项、最近成功同步和观察窗口，再由运营人员确认下一轮调整。</p></div></div></div>
+</section>
+<div class="footer">知演 · 营销策略工作台 V2.1｜独立工作台｜核验基准日 2026-11-29</div>
+</main></div>
+<div class="modalback" id="modal"><div class="modal"><div class="between"><div><div class="eyebrow">KNOWLEDGE ITEM</div><h2 id="modalTitle">新增知识条目</h2></div><button class="btn" onclick="closeModal()">关闭</button></div><div class="grid2" style="margin-top:12px"><div class="field"><label>ID</label><input id="eId"></div><div class="field"><label>名称</label><input id="eName"></div><div class="field"><label>分类</label><input id="eCat"></div><div class="field"><label>来源 / 备注</label><input id="eSource"></div></div><div class="field" style="margin-top:10px"><label>说明 / 定义</label><textarea id="eDesc"></textarea></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveItem()">保存</button></div></div></div>
+<style>
+ .asset-meta{overflow-wrap:anywhere}
+ .asset-preview{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;background:#f5f8fc;padding:13px;border-radius:8px}
+ .asset-card{display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0}
+ .asset-card p{font-size:13px;margin:0}.asset-card h3{margin:0}
+ .asset-toolbar a,.card a.btn{text-decoration:none}
+ .content-edit{width:100%;min-height:54px;resize:vertical;border:1px solid var(--line);border-radius:7px;padding:7px;line-height:1.55}
+ .zh-doc{max-height:55vh;overflow:auto;text-align:left}
+ #assetCards .btn{margin-top:auto}
+ @media(max-width:760px){
+  .top{min-height:60px;height:auto;flex-wrap:wrap;padding:9px 12px;gap:7px}
+  .topright{display:flex;margin-left:0;flex-wrap:wrap}
+  .topright .btn{padding:5px 7px}
+  #assetCards{grid-template-columns:1fr}
+ }
+ </style>
+<!-- ZHIYAN_SCRIPTS -->
+</body></html>
